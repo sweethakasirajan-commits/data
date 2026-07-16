@@ -1,0 +1,100 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Create Student Performance Dataset
+data = {
+    "Student_ID": [1,2,3,4,5,6,7,8,9,10],
+    "Name": ["Asha","Ravi","Priya","Arun","Divya","Karthik","Meena","Suresh","Anu","Vignesh"],
+    "Gender": ["Female","Male","Female","Male","Female","Male","Female","Male","Female","Male"],
+    "Age": [18,19,18,20,19,18,20,19,18,20],
+    "Math": [85,72,91,65,88,76,93,69,81,74],
+    "Science": [78,80,89,70,84,72,91,75,79,77],
+    "English": [90,75,95,68,90,74,96,70,84,72]
+}
+
+# Convert data into DataFrame
+df = pd.DataFrame(data)
+
+# Display Dataset
+print("===== STUDENT PERFORMANCE DATASET =====")
+print(df)
+
+# First Five Rows
+print("\n===== FIRST FIVE ROWS =====")
+print(df.head())
+
+# Dataset Information
+print("\n===== DATASET INFORMATION =====")
+df.info()
+
+# Shape of Dataset
+print("\nDataset Shape:", df.shape)
+
+# Check Missing Values
+print("\n===== MISSING VALUES =====")
+print(df.isnull().sum())
+
+# Check Duplicate Records
+print("\n===== DUPLICATE RECORDS =====")
+print(df.duplicated().sum())
+
+# Statistical Summary
+print("\n===== STATISTICAL SUMMARY =====")
+print(df.describe())
+
+# Average Marks
+print("\n===== AVERAGE MARKS =====")
+print("Average Math Marks:", df["Math"].mean())
+print("Average Science Marks:", df["Science"].mean())
+print("Average English Marks:", df["English"].mean())
+
+# Highest Marks
+print("\n===== HIGHEST MARKS =====")
+print(df[["Math","Science","English"]].max())
+
+# Lowest Marks
+print("\n===== LOWEST MARKS =====")
+print(df[["Math","Science","English"]].min())
+
+# Correlation Matrix
+print("\n===== CORRELATION MATRIX =====")
+print(df[["Math","Science","English"]].corr())
+
+# Bar Chart
+plt.figure(figsize=(8,5))
+df.plot(x="Name", y=["Math","Science","English"], kind="bar")
+plt.title("Student Marks Comparison")
+plt.xlabel("Student Name")
+plt.ylabel("Marks")
+plt.show()
+
+# Histogram
+plt.figure(figsize=(6,4))
+plt.hist(df["Math"], bins=5)
+plt.title("Math Marks Distribution")
+plt.xlabel("Math Marks")
+plt.ylabel("Frequency")
+plt.show()
+
+# Pie Chart
+plt.figure(figsize=(5,5))
+df["Gender"].value_counts().plot(kind="pie", autopct="%1.1f%%")
+plt.title("Gender Distribution")
+plt.ylabel("")
+plt.show()
+
+# Box Plot
+plt.figure(figsize=(5,4))
+plt.boxplot(df["Science"])
+plt.title("Science Marks Box Plot")
+plt.ylabel("Marks")
+plt.show()
+
+# Conclusion
+print("\n===== CONCLUSION =====")
+print("1. The dataset contains 10 student records.")
+print("2. There are no missing values.")
+print("3. The average marks for Math, Science and English were calculated.")
+print("4. Charts were created to visualize the data.")
+print("5. The project demonstrates basic data analysis using Python, Pandas and Matplotlib.")
+print("6. Data analysis completed successfully.")
